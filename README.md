@@ -9,7 +9,7 @@
 1. 一个 GitHub 仓库。
 2. 一个 WxPusher 应用。用微信扫码登录后创建应用，并让自己的微信关注这个应用。
 3. 一个可用的 OpenAI API Key。
-4. 一个 RSSHub 地址。默认使用 `https://rsshub.app`，也可以使用自己的 RSSHub 部署。
+4. RSS 新闻源。项目默认使用 OpenAI、Hugging Face、Google AI 和 MIT Technology Review 的公开 RSS 地址。
 
 ## GitHub 配置
 
@@ -38,7 +38,7 @@
 ]
 ```
 
-如果不配置 `RSS_FEEDS`，程序会读取 `RSSHUB_ROUTES`。它也是 JSON 数组，例如
+如果不配置 `RSS_FEEDS`，程序会读取内置的公开 RSS 地址。如果你需要 RSSHub 路由，可以配置 `RSSHUB_ROUTES`，例如
 
 ```json
 ["openai/blog", "huggingface/blog", "googleblog/topics/AI"]

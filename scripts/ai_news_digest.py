@@ -22,6 +22,12 @@ DEFAULT_ROUTES = [
     "/huggingface/blog",
     "/googleblog/topics/AI",
 ]
+DEFAULT_FEEDS = [
+    ("OpenAI", "https://openai.com/news/rss.xml"),
+    ("Hugging Face", "https://huggingface.co/blog/feed.xml"),
+    ("Google AI", "https://blog.google/technology/ai/rss/"),
+    ("MIT Technology Review", "https://www.technologyreview.com/topic/artificial-intelligence/feed/"),
+]
 
 
 def env(name: str, default: str = "") -> str:
@@ -103,10 +109,12 @@ def feed_urls() -> list[tuple[str, str]]:
         except (ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
             raise RuntimeError("RSS_FEEDS 必须是 JSON 数组，例如 [{\"name\":\"OpenAI\",\"url\":\"https://...\"}]") from error
 
-    base = env("RSSHUB_BASE_URL", "https://rsshub.app").rstrip("/")
     raw_routes = env("RSSHUB_ROUTES")
-    routes = json.loads(raw_routes) if raw_routes else DEFAULT_ROUTES
-    return [(route.strip("/").split("/")[0].replace("-", " ").title(), f"{base}/{route.lstrip('/')}") for route in routes]
+    if raw_routes:
+        base = env("RSSHUB_BASE_URL", "https://rsshub.app").rstrip("/")
+        routes = json.loads(raw_routes)
+        return [(route.strip("/").split("/")[0].replace("-", " ").title(), f"{base}/{route.lstrip('/')}") for route in routes]
+    return DEFAULT_FEEDS
 
 
 def collect_news() -> list[dict[str, str | None]]:
